@@ -46,7 +46,7 @@ for (const viewport of viewports) {
       page.getByRole('navigation', { name: 'Social links' }).getByRole('link')
     ).toHaveCount(4)
     await expect(page.locator('.intro-about-details p')).toHaveCount(2)
-    await expect(page.locator('.intro-description').nth(1)).toContainText(
+    await expect(page.locator('.intro-primary p').nth(1)).toContainText(
       'Sponsored Products for Creators'
     )
     const creatorProductLink = page.getByRole('link', { name: 'Sponsored Products for Creators' })

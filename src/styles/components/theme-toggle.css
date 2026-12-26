@@ -11,14 +11,10 @@
   padding: 0;
   border: 0;
   border-radius: 9999px;
-  background-color: var(--color-transparent);
+  background-color: transparent;
   color: var(--color-accent);
   cursor: pointer;
-  transition:
-    background-color var(--transition-duration) var(--motion-ease-standard),
-    border-color var(--transition-duration) var(--motion-ease-standard),
-    color var(--transition-duration) var(--motion-ease-standard),
-    transform var(--transition-duration) var(--motion-ease-standard);
+  transition: color var(--transition-duration) var(--motion-ease-standard);
 }
 
 .theme-toggle::before {
@@ -81,5 +77,9 @@
 
   .theme-toggle::before {
     transition: none;
+  }
+
+  .theme-toggle:hover::before {
+    transform: none;
   }
 }

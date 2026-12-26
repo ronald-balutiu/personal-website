@@ -101,6 +101,10 @@ main {
   animation: none;
 }
 
+:root.restoring-home-scroll body {
+  visibility: hidden;
+}
+
 @keyframes content-enter {
   to {
     opacity: 1;
