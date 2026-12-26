@@ -41,12 +41,9 @@
 .intro-description,
 .intro-about-details p {
   color: var(--color-text);
+  max-width: var(--copy-max-width);
   font-size: var(--font-size-body-lg);
   line-height: var(--line-height-comfy);
-}
-
-.intro-description {
-  max-width: var(--copy-max-width);
 }
 
 .intro-description strong,
@@ -124,7 +121,6 @@
 
 .intro-about-details {
   grid-area: details;
-  max-width: var(--copy-max-width);
   margin-top: var(--paragraph-gap);
 }
 
@@ -158,18 +154,43 @@
   }
 
   .intro-about-details {
-    max-width: none;
     margin-top: var(--portrait-copy-gap);
   }
 }
 
 @media (max-width: 39.9375rem) {
   .intro {
-    padding-top: 5rem;
+    grid-template-areas: none;
+    padding-top: 4.5rem;
+  }
+
+  /* Let the portrait sit between the title and copy, which share a wrapper. */
+  .intro > .intro-primary {
+    display: contents;
+  }
+
+  .intro-portrait,
+  .intro-about-details,
+  .intro-social-links {
+    grid-area: auto;
   }
 
   .intro-title {
+    order: -2;
     justify-content: flex-start;
+    font-size: var(--font-size-display-phone);
+  }
+
+  .intro-primary > .intro-description {
+    margin-top: var(--paragraph-gap);
+  }
+
+  .intro-primary > .intro-title + .intro-description {
+    margin-top: var(--portrait-copy-gap);
+  }
+
+  .intro-about-details {
+    margin-top: var(--paragraph-gap);
   }
 
   .intro-description,
@@ -185,6 +206,7 @@
   }
 
   .intro-portrait {
+    order: -1;
     margin-top: var(--portrait-phone-gap);
     aspect-ratio: var(--portrait-mobile-aspect-ratio);
   }
