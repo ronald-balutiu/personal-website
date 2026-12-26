@@ -29,7 +29,7 @@ test.describe('responsive homepage structure', () => {
         document.querySelector('.intro-about-details')?.append(paragraph)
       })
 
-      const paragraphs = page.locator('.intro-description, .intro-about-details p')
+      const paragraphs = page.locator('.intro p')
       const boxes = await Promise.all(
         Array.from({ length: await paragraphs.count() }, (_, index) =>
           getBox(paragraphs.nth(index))
@@ -82,8 +82,8 @@ test.describe('responsive homepage structure', () => {
       await page.goto('/')
 
       const title = await getBox(page.locator('.intro-title'))
-      const firstParagraph = await getBox(page.locator('.intro-description').first())
-      const lastParagraph = await getBox(page.locator('.intro-description').last())
+      const firstParagraph = await getBox(page.locator('.intro-primary p').first())
+      const lastParagraph = await getBox(page.locator('.intro-primary p').last())
       const portrait = await getBox(page.locator('.intro-portrait'))
       const details = await getBox(page.locator('.intro-about-details'))
       const socials = await getBox(page.locator('.intro-social-links'))
@@ -162,7 +162,7 @@ test('entrance motion stages the title before the remaining content', async ({ p
   await page.goto('/')
   await expect(page.locator('.intro-title')).toHaveCSS('opacity', '1')
   await expect(page.locator('.intro-peace-icon')).toHaveCSS('animation-name', 'peace-tilt')
-  await expect(page.locator('.intro-description').first()).toHaveCSS(
+  await expect(page.locator('.intro-primary p').first()).toHaveCSS(
     'animation-name',
     'content-enter'
   )
@@ -218,6 +218,16 @@ test('entrance motion respects reduced-motion preferences', async ({ page }) => 
   await page.goto('/')
   await expect(page.locator('.intro-peace-icon')).toHaveCSS('animation-name', 'none')
   await expect(page.locator('.intro-peace-icon')).not.toHaveCSS('transform', 'none')
-  await expect(page.locator('.intro-description').first()).toHaveCSS('animation-name', 'none')
+  await expect(page.locator('.intro-primary p').first()).toHaveCSS('animation-name', 'none')
   await expect(page.locator('.theme-toggle')).toHaveCSS('animation-name', 'none')
+
+  const socialLink = page.locator('.intro-social-link').first()
+  await socialLink.hover()
+  await expect(socialLink).toHaveCSS('transform', 'none')
+
+  const toggle = page.locator('.theme-toggle')
+  await toggle.hover()
+  expect(await toggle.evaluate((element) => getComputedStyle(element, '::before').transform)).toBe(
+    'none'
+  )
 })

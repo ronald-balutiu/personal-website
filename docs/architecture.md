@@ -42,7 +42,7 @@ The hero uses a two-column layout at the desktop breakpoint and stacks on narrow
 tablet and phone portrait crops defined in `src/styles/components/intro.css`. Tablets show the
 introduction, recent creator platform work, portrait, earlier experience, and social links in that
 order. Phones below the mobile breakpoint move the portrait directly under the greeting, ahead of all
-copy, using CSS order without changing the document order. Tablets use a square crop, while phones
+copy, using CSS grid areas without changing the document order. Tablets use a square crop, while phones
 use a wider 4:3 crop. Both scale with the
 available width up to a maximum size. Their size, ratio, and vertical position use tokens in `src/styles/tokens.css`; the image
 fills the frame independently of its intrinsic dimensions. The greeting keeps one

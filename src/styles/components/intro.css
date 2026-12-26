@@ -1,11 +1,12 @@
 .intro {
   display: grid;
   grid-template-areas:
+    'title portrait'
     'primary portrait'
     'details portrait'
     'socials portrait';
   grid-template-columns: minmax(0, 1fr) minmax(18rem, var(--portrait-width));
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto auto 1fr;
   column-gap: var(--hero-column-gap);
   align-items: start;
   padding-top: clamp(5.5rem, 9vw, 7.5rem);
@@ -14,9 +15,11 @@
 .intro-primary {
   grid-area: primary;
   min-width: 0;
+  margin-top: var(--paragraph-gap);
 }
 
 .intro-title {
+  grid-area: title;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -29,25 +32,19 @@
   line-height: var(--line-height-tight);
 }
 
-.intro-title-solid {
-  color: var(--color-accent);
-}
-
 .intro-title-outline {
-  color: var(--color-transparent);
+  color: transparent;
   -webkit-text-stroke: 1px var(--color-accent);
 }
 
-.intro-description,
-.intro-about-details p {
+.intro p {
   color: var(--color-text);
   max-width: var(--copy-max-width);
   font-size: var(--font-size-body-lg);
   line-height: var(--line-height-comfy);
 }
 
-.intro-description strong,
-.intro-about-details strong {
+.intro strong {
   color: var(--color-accent);
   font-weight: var(--font-weight-semibold);
 }
@@ -126,7 +123,7 @@
 
 @media (max-width: 71.9375rem) {
   .intro {
-    grid-template-areas: 'primary' 'portrait' 'details' 'socials';
+    grid-template-areas: 'title' 'primary' 'portrait' 'details' 'socials';
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
     max-width: 46rem;
@@ -160,32 +157,16 @@
 
 @media (max-width: 39.9375rem) {
   .intro {
-    grid-template-areas: none;
+    grid-template-areas: 'title' 'portrait' 'primary' 'details' 'socials';
     padding-top: 4.5rem;
   }
 
-  /* Let the portrait sit between the title and copy, which share a wrapper. */
-  .intro > .intro-primary {
-    display: contents;
-  }
-
-  .intro-portrait,
-  .intro-about-details,
-  .intro-social-links {
-    grid-area: auto;
-  }
-
   .intro-title {
-    order: -2;
     justify-content: flex-start;
     font-size: var(--font-size-display-phone);
   }
 
-  .intro-primary > .intro-description {
-    margin-top: var(--paragraph-gap);
-  }
-
-  .intro-primary > .intro-title + .intro-description {
+  .intro-primary {
     margin-top: var(--portrait-copy-gap);
   }
 
@@ -193,8 +174,7 @@
     margin-top: var(--paragraph-gap);
   }
 
-  .intro-description,
-  .intro-about-details p {
+  .intro p {
     font-size: var(--font-size-body-md);
   }
 
@@ -206,7 +186,6 @@
   }
 
   .intro-portrait {
-    order: -1;
     margin-top: var(--portrait-phone-gap);
     aspect-ratio: var(--portrait-mobile-aspect-ratio);
   }
@@ -220,14 +199,14 @@
   .intro-peace-icon {
     animation: none;
   }
+
+  .intro-social-link:hover {
+    transform: none;
+  }
 }
 
 :root.skip-home-entrance .intro-peace-icon {
   animation: none;
-}
-
-:root.restoring-home-scroll body {
-  visibility: hidden;
 }
 
 @keyframes peace-tilt {
