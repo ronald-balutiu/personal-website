@@ -6,8 +6,9 @@
   --hero-column-gap: clamp(2.5rem, 6vw, 6rem);
   --paragraph-gap: 1.5rem;
   --copy-max-width: 62ch;
+  --footer-gap: 3rem;
   --portrait-stack-gap: 2.5rem;
-  --portrait-phone-gap: 2rem;
+  --portrait-phone-gap: 1.5rem;
   --portrait-copy-gap: 1.75rem;
   --portrait-width: 22rem;
   --portrait-narrow-max-width: 32rem;
@@ -19,6 +20,7 @@
   --project-icon-width-mobile: 5.5rem;
 
   --font-size-display: 3rem;
+  --font-size-display-phone: clamp(1.75rem, 9.4vw, 2.25rem);
   --font-size-section-title: clamp(2rem, 3.2vw, 2.25rem);
   --font-size-heading-sm: 1.25rem;
   --font-size-body-lg: 1.125rem;

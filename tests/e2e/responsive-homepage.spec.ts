@@ -36,8 +36,8 @@ test.describe('responsive homepage structure', () => {
         )
       )
       const gaps = boxes.slice(1).flatMap((box, index) => {
-        // The portrait separates these two paragraphs in stacked layouts.
-        if (width < 1152 && index === 1) return []
+        // The portrait separates these two paragraphs in the tablet layout.
+        if (width >= 640 && width < 1152 && index === 1) return []
         return [box.y - (boxes[index].y + boxes[index].height)]
       })
       for (const gap of gaps) expect(gap).toBeCloseTo(24, 0)
@@ -81,11 +81,20 @@ test.describe('responsive homepage structure', () => {
       await page.setViewportSize({ width: viewport.width, height: viewport.height })
       await page.goto('/')
 
-      const primary = await getBox(page.locator('.intro-primary'))
+      const title = await getBox(page.locator('.intro-title'))
+      const firstParagraph = await getBox(page.locator('.intro-description').first())
+      const lastParagraph = await getBox(page.locator('.intro-description').last())
       const portrait = await getBox(page.locator('.intro-portrait'))
       const details = await getBox(page.locator('.intro-about-details'))
       const socials = await getBox(page.locator('.intro-social-links'))
-      expect(portrait.y).toBeGreaterThan(primary.y + primary.height)
+      expect(portrait.y).toBeGreaterThan(title.y + title.height)
+      if (viewport.name === 'phone') {
+        expect(firstParagraph.y).toBeGreaterThan(portrait.y + portrait.height)
+        expect(firstParagraph.y).toBeLessThan(viewport.height)
+      } else {
+        expect(portrait.y).toBeGreaterThan(lastParagraph.y + lastParagraph.height)
+      }
+      expect(details.y).toBeGreaterThan(lastParagraph.y + lastParagraph.height)
       expect(portrait.width / portrait.height).toBeCloseTo(viewport.portraitRatio, 2)
       expect(portrait.width).toBeLessThanOrEqual(viewport.width)
       expect(details.y).toBeGreaterThan(portrait.y + portrait.height)
@@ -114,29 +123,37 @@ test.describe('responsive homepage structure', () => {
     })
   }
 
-  test('keeps display typography stable as the viewport narrows', async ({ page }) => {
+  test('keeps the greeting compact as the viewport narrows', async ({ page }) => {
     await page.setViewportSize({ width: responsiveWidths[0], height: 900 })
     await page.goto('/')
     await page.evaluate(() => document.fonts.ready)
 
     const title = page.locator('.intro-title')
-    const samples: { fontSize: string; height: number }[] = []
+    const samples: { width: number; fontSize: number; height: number }[] = []
 
     for (const width of responsiveWidths) {
       await page.setViewportSize({ width, height: 900 })
       samples.push(
-        await title.evaluate((element) => ({
-          fontSize: getComputedStyle(element).fontSize,
-          height: Math.round(element.getBoundingClientRect().height),
-        }))
+        await title.evaluate((element, viewportWidth) => {
+          const style = getComputedStyle(element)
+          return {
+            width: viewportWidth,
+            fontSize: parseFloat(style.fontSize),
+            height: element.getBoundingClientRect().height,
+          }
+        }, width)
       )
       await expectNoHorizontalOverflow(page)
     }
 
-    expect(new Set(samples.map(({ fontSize }) => fontSize)).size).toBe(1)
+    const wideSamples = samples.filter(({ width }) => width >= 640)
+    const phoneSamples = samples.filter(({ width }) => width < 640)
+    expect(new Set(wideSamples.map(({ fontSize }) => fontSize)).size).toBe(1)
 
-    for (let index = 1; index < samples.length; index += 1) {
-      expect(samples[index].height).toBeGreaterThanOrEqual(samples[index - 1].height)
+    for (const { fontSize, height } of phoneSamples) {
+      expect(fontSize).toBeLessThan(wideSamples[0].fontSize)
+      // The hand and greeting share a line, leaving at most the surname on a second.
+      expect(height).toBeLessThanOrEqual(fontSize * 1.25 * 2 + 1)
     }
   })
 })
